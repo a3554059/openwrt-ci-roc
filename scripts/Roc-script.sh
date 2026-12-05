@@ -338,3 +338,7 @@ fi
 
 ./scripts/feeds update -i -a
 ./scripts/feeds install -a
+
+# immortalwrt packages feed 的 rust 默认下载 CI 预编译 LLVM，该工件已被删除(404)，
+# 改为本地编译 LLVM（与 openwrt/packages 上游一致）
+sed -i 's/download-ci-llvm=true/download-ci-llvm=false/' feeds/packages/lang/rust/Makefile
